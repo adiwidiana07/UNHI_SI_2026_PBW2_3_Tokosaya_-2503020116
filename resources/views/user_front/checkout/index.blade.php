@@ -64,6 +64,14 @@
                             <p class="text-primary text-sm mt-1 mb-0">{{ $message }}</p>
                         @enderror
                     </div>
+                    <div class="mb-4">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" name="kabari_whatsapp" value="1" class="mr-2"
+                                   @checked(old('kabari_whatsapp'))>
+                            <span>{{ __('web.kabari_whatsapp') }}</span>
+                        </label>
+                        <p class="text-sm text-gray-txt mt-1 mb-0">{{ __('web.kabari_whatsapp_ket') }}</p>
+                    </div>
 
                     <div class="mb-4">
                         <label class="block font-medium mb-2">{{ __('web.alamat_lengkap') }}</label>

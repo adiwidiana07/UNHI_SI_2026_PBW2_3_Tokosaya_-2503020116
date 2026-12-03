@@ -453,6 +453,13 @@
         <p>Pesanan</p>
     </a>
 </li>
+              <li class="nav-item">
+                <a href="{{ route('back-office.whatsapp.index') }}"
+                   class="nav-link {{ request()->routeIs('back-office.whatsapp.*') ? 'active' : '' }}">
+                  <i class="nav-icon bi bi-whatsapp"></i>
+                  <p>Riwayat WhatsApp</p>
+                </a>
+              </li>
               <li class="nav-header">AKUN</li>
               <li class="nav-item">
                 <form method="POST" action="{{ route('back-office.logout') }}" onsubmit="return confirm('Yakin ingin keluar dari back office?');">
