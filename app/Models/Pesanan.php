@@ -15,12 +15,15 @@ class Pesanan extends Model
     // ---- baru di Pertemuan 11 ----
     'provinsi', 'kecamatan', 'kecamatan_id',
     'kurir', 'layanan_kurir', 'estimasi_kirim', 'berat_total',
+    // ---- baru di Pertemuan 12 ----
+    'kabari_whatsapp',
 ];
 
     protected $casts = [
         'batas_bayar'       => 'datetime',
         'dibayar_pada'      => 'datetime',
         'stok_dikembalikan' => 'boolean',
+        'kabari_whatsapp'   => 'boolean',
     ];
 
     
@@ -35,6 +38,12 @@ class Pesanan extends Model
     public function pembayaran()
     {
         return $this->hasMany(Pembayaran::class)->latest();
+    }
+
+    /** Riwayat pesan WhatsApp untuk pesanan ini (Pertemuan 12) */
+    public function pesanWhatsapp()
+    {
+        return $this->hasMany(PesanWhatsapp::class);
     }
 
     public function totalRupiah(): string
