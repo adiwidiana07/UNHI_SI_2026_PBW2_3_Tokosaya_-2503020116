@@ -4,6 +4,7 @@ use App\Http\Controllers\BackOffice\AuthController;
 use App\Http\Controllers\BackOffice\DashboardController;
 use App\Http\Controllers\BackOffice\KategoriController;
 use App\Http\Controllers\BackOffice\PesananController as PesananBackOffice;
+use App\Http\Controllers\BackOffice\PesanWhatsappController;
 use App\Http\Controllers\BackOffice\ProdukController as ProdukBackOffice;
 use App\Http\Controllers\FrontOffice\BahasaController;
 use App\Http\Controllers\FrontOffice\CheckoutController;
@@ -46,6 +47,15 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
         Route::resource('pesanan', PesananBackOffice::class)->only(['index', 'show']);
         Route::patch('pesanan/{pesanan}/status', [PesananBackOffice::class, 'ubahStatus'])
             ->name('pesanan.status');
+
+        // ---------- WhatsApp (Pertemuan 12) ----------
+        Route::get('/whatsapp', [PesanWhatsappController::class, 'index'])->name('whatsapp.index');
+        Route::post('/whatsapp/uji', [PesanWhatsappController::class, 'kirimUji'])
+            ->middleware('throttle:5,1')
+            ->name('whatsapp.uji');
+        Route::post('/whatsapp/{pesan}/kirim-ulang', [PesanWhatsappController::class, 'kirimUlang'])
+            ->middleware('throttle:10,1')
+            ->name('whatsapp.kirim_ulang');
     });
 });
 
