@@ -8,6 +8,7 @@ use App\Models\Pesanan;
 use App\Models\Produk;
 use App\Services\Keranjang;
 use App\Services\Midtrans;
+use App\Services\Notifikasi;
 use App\Services\RajaOngkir;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -117,6 +118,7 @@ class CheckoutController extends Controller
             'layanan_kurir' => $layanan['layanan'],
             'estimasi_kirim' => $layanan['estimasi'],
             'berat_total' => $berat,
+            'kabari_whatsapp' => $request->boolean('kabari_whatsapp'),
         ]);
 
         // ---------- 2. Simpan sebagai satu kesatuan ----------
@@ -183,6 +185,10 @@ class CheckoutController extends Controller
 
         // ---------- 4. Tandai agar pemesan boleh melihat pesanannya ----------
         session(['pesanan_terakhir' => $pesanan->kode_pesanan]);
+
+        // ---------- 4b. Kabari pembeli lewat WhatsApp (Pertemuan 12) ----------
+        // Sesudah transaksi selesai: hanya untuk pesanan yang benar-benar tersimpan
+        Notifikasi::pesananDibuat($pesanan);
 
         // ---------- 5. Minta halaman pembayaran ----------
         // Sengaja di luar DB::transaction — lihat penjelasan I.2

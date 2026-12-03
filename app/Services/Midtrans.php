@@ -192,7 +192,9 @@ class Midtrans
             return $pesanan->status_bayar;
         }
 
-        return DB::transaction(function () use ($pesanan, $muatan, $statusTransaksi, $statusBaru) {
+        $jadiLunas = false;   // ← Pertemuan 12
+
+        $hasil = DB::transaction(function () use ($pesanan, $muatan, $statusTransaksi, $statusBaru, &$jadiLunas) {
 
             // Kunci baris agar dua notifikasi yang datang bersamaan
             // tidak mengembalikan stok dua kali.
@@ -277,10 +279,20 @@ class Midtrans
                 $terkini->dibayar_pada = now();
             }
 
+            // Pertemuan 12: tandai perpindahan menjadi lunas
+            $jadiLunas = $lama !== 'lunas' && $statusBaru === 'lunas';
+
             $terkini->save();
 
             return $terkini->status_bayar;
         });
+
+        // Di LUAR transaksi: baris pesanan sudah tidak terkunci
+        if ($jadiLunas) {
+            Notifikasi::pembayaranLunas($pesanan->fresh());
+        }
+
+        return $hasil;
     }
 
     /** Menerjemahkan status Midtrans menjadi status_bayar milik aplikasi. */

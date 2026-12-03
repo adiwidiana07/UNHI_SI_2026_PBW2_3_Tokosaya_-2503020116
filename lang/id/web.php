@@ -189,4 +189,8 @@ return [
     'estimasi'              => 'estimasi',
     'layanan_tidak_berlaku' => 'Pilihan layanan pengiriman sudah tidak berlaku. Silakan pilih ulang.',
     'wilayah_tidak_cocok'   => 'Kota atau kecamatan tidak sesuai dengan provinsi yang dipilih.',
+
+    // ---------- WhatsApp (Pertemuan 12) ----------
+    'kabari_whatsapp'     => 'Kirim kabar pesanan ke nomor WhatsApp saya',
+    'kabari_whatsapp_ket' => 'Kami hanya mengirim kabar tentang pesanan ini: diterima, dibayar, dan dikirim.',
 ];
