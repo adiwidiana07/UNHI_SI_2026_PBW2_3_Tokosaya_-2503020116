@@ -152,6 +152,19 @@
                 </div>
             </div>
 
+            {{-- Pratinjau email (Pertemuan 13) --}}
+            <div class="card mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">Email ke Pembeli</h3></div>
+                <div class="card-body d-flex flex-wrap gap-2">
+                    <a href="{{ route('back-office.email.pratinjau', ['diterima', $pesanan]) }}" target="_blank"
+                       class="btn btn-outline-secondary btn-sm">Pratinjau Email Diterima</a>
+                    <a href="{{ route('back-office.email.pratinjau', ['lunas', $pesanan]) }}" target="_blank"
+                       class="btn btn-outline-secondary btn-sm">Pratinjau Email Lunas</a>
+                    <a href="{{ route('back-office.email.pratinjau', ['dikirim', $pesanan]) }}" target="_blank"
+                       class="btn btn-outline-secondary btn-sm">Pratinjau Email Dikirim</a>
+                </div>
+            </div>
+
             {{-- Data pengiriman --}}
             <div class="card mb-3">
                 <div class="card-header"><h3 class="card-title">Data Pengiriman</h3></div>
