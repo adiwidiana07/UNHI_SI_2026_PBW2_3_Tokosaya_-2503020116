@@ -4,6 +4,7 @@ use App\Http\Controllers\BackOffice\AuthController;
 use App\Http\Controllers\BackOffice\DashboardController;
 use App\Http\Controllers\BackOffice\KategoriController;
 use App\Http\Controllers\BackOffice\PesananController as PesananBackOffice;
+use App\Http\Controllers\BackOffice\PesanEmailController;
 use App\Http\Controllers\BackOffice\PesanWhatsappController;
 use App\Http\Controllers\BackOffice\ProdukController as ProdukBackOffice;
 use App\Http\Controllers\FrontOffice\BahasaController;
@@ -56,6 +57,16 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
         Route::post('/whatsapp/{pesan}/kirim-ulang', [PesanWhatsappController::class, 'kirimUlang'])
             ->middleware('throttle:10,1')
             ->name('whatsapp.kirim_ulang');
+
+        // ---------- Email (Pertemuan 13) ----------
+        Route::get('/email', [PesanEmailController::class, 'index'])->name('email.index');
+        Route::post('/email/{email}/kirim-ulang', [PesanEmailController::class, 'kirimUlang'])
+            ->middleware('throttle:10,1')
+            ->name('email.kirim_ulang');
+        // Wajib di dalam middleware('admin'): isinya data pribadi pembeli
+        Route::get('/email/pratinjau/{jenis}/{pesanan}', [PesanEmailController::class, 'pratinjau'])
+            ->whereIn('jenis', ['diterima', 'lunas', 'dikirim'])
+            ->name('email.pratinjau');
     });
 });
 

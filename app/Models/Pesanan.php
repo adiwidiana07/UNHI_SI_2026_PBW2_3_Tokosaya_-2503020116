@@ -46,6 +46,12 @@ class Pesanan extends Model
         return $this->hasMany(PesanWhatsapp::class);
     }
 
+    /** Riwayat email untuk pesanan ini (Pertemuan 13) */
+    public function pesanEmail()
+    {
+        return $this->hasMany(PesanEmail::class);
+    }
+
     public function totalRupiah(): string
     {
         return 'Rp ' . number_format($this->total, 0, ',', '.');

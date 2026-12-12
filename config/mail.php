@@ -45,7 +45,7 @@ return [
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
-            'timeout' => null,
+            'timeout' => env('MAIL_TIMEOUT', 5),   // ← Pertemuan 13, bawaan null
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
@@ -114,5 +114,12 @@ return [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
+
+    // ---------- Pertemuan 13 ----------
+    // Selama uji coba semua email dialihkan ke alamat ini
+    'alihkan_ke' => env('MAIL_ALIHKAN_KE'),
+
+    // Di bawah batas Gmail (±500/hari) agar akun tidak dibatasi
+    'batas_harian' => 400,
 
 ];
