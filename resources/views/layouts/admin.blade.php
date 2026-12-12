@@ -460,6 +460,13 @@
                   <p>Riwayat WhatsApp</p>
                 </a>
               </li>
+              <li class="nav-item">
+                <a href="{{ route('back-office.email.index') }}"
+                   class="nav-link {{ request()->routeIs('back-office.email.*') ? 'active' : '' }}">
+                  <i class="nav-icon bi bi-envelope"></i>
+                  <p>Riwayat Email</p>
+                </a>
+              </li>
               <li class="nav-header">AKUN</li>
               <li class="nav-item">
                 <form method="POST" action="{{ route('back-office.logout') }}" onsubmit="return confirm('Yakin ingin keluar dari back office?');">
