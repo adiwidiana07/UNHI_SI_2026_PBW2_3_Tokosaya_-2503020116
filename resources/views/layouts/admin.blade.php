@@ -43,6 +43,7 @@
     <!--begin::Accessibility Meta Tags-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
     <!--end::Accessibility Meta Tags-->
@@ -81,7 +82,16 @@
     <link rel="icon" href="{{ asset('assets/adminlte/img/favicon.ico') }}" type="image/x-icon" />
     <!--end::Required Plugin(AdminLTE)-->
 
+<link rel="stylesheet"
+ href="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/skeleton.css">
+
+<link rel="stylesheet"
+ href="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/themes/classic/theme.css">
+
+<link rel="stylesheet"
+ href="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/themes/classic/palette.css">
     @stack('styles')
+    @stack('css') {{-- Pertemuan 14 --}}
   </head>
   <!--end::Head-->
   <!--begin::Body-->
@@ -566,6 +576,11 @@
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
       crossorigin="anonymous"
     ></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/all/global.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/themes/classic/global.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.2.0/locales/id/global.js"></script>
     <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
     <script src="{{ asset('assets/adminlte/js/adminlte.js') }}"></script>
     <!--end::Required Plugin(AdminLTE)-->
@@ -600,6 +615,7 @@
     </script>
     <!--end::OverlayScrollbars Configure-->
     @stack('scripts')
+    @stack('js') {{-- Pertemuan 14: dimuat setelah Bootstrap --}}
     <!--end::Script-->
   </body>
   <!--end::Body-->
