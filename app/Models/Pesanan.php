@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Pesanan extends Model
@@ -17,11 +18,14 @@ class Pesanan extends Model
     'kurir', 'layanan_kurir', 'estimasi_kirim', 'berat_total',
     // ---- baru di Pertemuan 12 ----
     'kabari_whatsapp',
+    // ---- baru di Pertemuan 14 ----
+    'dikirim_pada',
 ];
 
     protected $casts = [
         'batas_bayar'       => 'datetime',
         'dibayar_pada'      => 'datetime',
+        'dikirim_pada'      => 'datetime',
         'stok_dikembalikan' => 'boolean',
         'kabari_whatsapp'   => 'boolean',
     ];
@@ -117,6 +121,12 @@ class Pesanan extends Model
             'kedaluwarsa' => [__('web.kedaluwarsa'),   'secondary'],
             default       => [__('web.belum_dibayar'), 'secondary'],
         };
+    }
+    /** Sudah lunas, belum dikirim, dan tidak dibatalkan (Pertemuan 14) */
+    public function scopePerluDikirim(Builder $query): Builder
+    {
+        return $query->where('status_bayar', 'lunas')
+                     ->whereNotIn('status', ['dikirim', 'selesai', 'batal']);
     }
 }
 
