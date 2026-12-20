@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @stack('css')
     <!-- Favicon -->
     <link rel="icon" type="icon" href="{{ asset('assets/tailstore/img/template-logo.png') }}" />
     <title>@yield('title', 'Tokosaya')</title>
@@ -36,6 +37,7 @@
     <script src="{{ asset('assets/tailstore/js/swiper-bundle.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <script src="{{ asset('assets/tailstore/js/script.js') }}"></script>
+    @stack('js')
     @stack('scripts')
 
 </body>

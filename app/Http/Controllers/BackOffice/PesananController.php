@@ -60,6 +60,11 @@ class PesananController extends Controller
             $pesanan = Pesanan::lockForUpdate()->findOrFail($pesanan->id);
             $pesanan->status = $data['status'];
 
+            // Pertemuan 14: catat tanggal kirim untuk kalender dashboard
+            if ($data['status'] === 'dikirim' && $pesanan->getOriginal('status') !== 'dikirim') {
+                $pesanan->dikirim_pada = now();
+            }
+
             // Pembatalan oleh admin juga melepas stok — lewat method yang sama dengan webhook
             if ($data['status'] === 'batal') {
                 $pesanan->kembalikanStok();

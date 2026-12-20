@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BackOffice\AgendaController;
 use App\Http\Controllers\BackOffice\AuthController;
 use App\Http\Controllers\BackOffice\DashboardController;
 use App\Http\Controllers\BackOffice\KategoriController;
@@ -67,6 +68,15 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
         Route::get('/email/pratinjau/{jenis}/{pesanan}', [PesanEmailController::class, 'pratinjau'])
             ->whereIn('jenis', ['diterima', 'lunas', 'dikirim'])
             ->name('email.pratinjau');
+
+        // ---------- Kalender agenda (Pertemuan 14) ----------
+        Route::controller(AgendaController::class)->prefix('agenda')->name('agenda.')->group(function () {
+            Route::get('/data', 'data')->name('data');
+            Route::post('/', 'store')->name('store');
+            Route::put('/{agenda}', 'update')->name('update');
+            Route::patch('/{agenda}/geser', 'geser')->name('geser');
+            Route::delete('/{agenda}', 'destroy')->name('destroy');
+        });
     });
 });
 
