@@ -4,6 +4,7 @@ use App\Http\Controllers\BackOffice\AgendaController;
 use App\Http\Controllers\BackOffice\AuthController;
 use App\Http\Controllers\BackOffice\DashboardController;
 use App\Http\Controllers\BackOffice\KategoriController;
+use App\Http\Controllers\BackOffice\PengaturanTokoController;
 use App\Http\Controllers\BackOffice\PesananController as PesananBackOffice;
 use App\Http\Controllers\BackOffice\PesanEmailController;
 use App\Http\Controllers\BackOffice\PesanWhatsappController;
@@ -13,6 +14,7 @@ use App\Http\Controllers\FrontOffice\CheckoutController;
 use App\Http\Controllers\FrontOffice\HalamanController;
 use App\Http\Controllers\FrontOffice\KeranjangController;
 use App\Http\Controllers\FrontOffice\ProdukController;
+use App\Http\Controllers\KontakController;
 use App\Http\Controllers\MidtransNotifikasiController;
 use App\Http\Controllers\OngkirController;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -21,7 +23,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/bahasa/{kode}', [BahasaController::class, 'ganti'])->name('bahasa.ganti');
 
 Route::get('/', [HalamanController::class, 'home'])->name('home');
-Route::get('/kontak', [HalamanController::class, 'kontak'])->name('kontak');
+Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 
 // Dipanggil server Midtrans, bukan browser, sehingga tidak membawa token CSRF.
 Route::post('/midtrans/notifikasi', MidtransNotifikasiController::class)
@@ -77,6 +79,10 @@ Route::prefix('back-office')->name('back-office.')->group(function () {
             Route::patch('/{agenda}/geser', 'geser')->name('geser');
             Route::delete('/{agenda}', 'destroy')->name('destroy');
         });
+
+        // ---------- Pengaturan toko & peta (Pertemuan 15) ----------
+        Route::get('/pengaturan-toko', [PengaturanTokoController::class, 'edit'])->name('pengaturan_toko.edit');
+        Route::put('/pengaturan-toko', [PengaturanTokoController::class, 'update'])->name('pengaturan_toko.update');
     });
 });
 
@@ -87,7 +93,6 @@ Route::controller(KeranjangController::class)->prefix('keranjang')->name('keranj
     Route::patch('/{produk}', 'ubah')->name('ubah');
     Route::delete('/{produk}', 'hapus')->name('hapus');
     Route::delete('/', 'kosongkan')->name('kosongkan');
-
 });
 Route::controller(CheckoutController::class)
     ->prefix('checkout')

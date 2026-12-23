@@ -477,6 +477,13 @@
                   <p>Riwayat Email</p>
                 </a>
               </li>
+              <li class="nav-item">
+                <a href="{{ route('back-office.pengaturan_toko.edit') }}"
+                   class="nav-link {{ request()->routeIs('back-office.pengaturan_toko.*') ? 'active' : '' }}">
+                  <i class="nav-icon bi bi-geo-alt"></i>
+                  <p>Pengaturan Toko</p>
+                </a>
+              </li>
               <li class="nav-header">AKUN</li>
               <li class="nav-item">
                 <form method="POST" action="{{ route('back-office.logout') }}" onsubmit="return confirm('Yakin ingin keluar dari back office?');">
